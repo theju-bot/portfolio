@@ -274,12 +274,12 @@ export default function Projects() {
     <section
       id='work'
       aria-labelledby='work-heading'
-      className='scroll-mt-20 border-t border-border py-20 sm:py-24 lg:py-28'
+      className='scroll-mt-16 border-t border-border py-20 sm:py-24 md:flex md:min-h-[100svh] md:flex-col md:justify-center lg:py-28'
     >
       <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
         <header className='max-w-[60ch]'>
           <p className='font-mono text-xs uppercase tracking-[0.14em] text-fg-muted tabular-nums'>
-            01 / Selected Work
+            02 / Selected Work
           </p>
           <h2
             id='work-heading'

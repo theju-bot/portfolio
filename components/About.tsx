@@ -1,7 +1,7 @@
 const ABOUT_META = [
   { label: 'Location', value: 'Sri Lanka' },
-  { label: 'Focus', value: 'Full-Stack & AI' },
-  { label: 'Availability', value: 'Open to job opportunities' },
+  { label: 'Engineering', value: 'Frontend to database' },
+  { label: 'Interests', value: 'Web & AI products' },
 ] as const
 
 export default function About() {
@@ -9,13 +9,13 @@ export default function About() {
     <section
       id='about'
       aria-labelledby='about-heading'
-      className='scroll-mt-20 border-t border-border py-20 sm:py-24 lg:py-28'
+      className='scroll-mt-16 border-t border-border py-20 sm:py-24 lg:py-28 md:flex md:min-h-[100svh] md:flex-col md:justify-center'
     >
       <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
         <div className='grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12'>
           <div className='lg:col-span-4'>
             <p className='font-mono text-xs uppercase tracking-[0.12em] text-fg-muted tabular-nums'>
-              02 / ABOUT
+              01 / ABOUT
             </p>
             <h2
               id='about-heading'

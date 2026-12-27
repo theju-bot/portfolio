@@ -21,37 +21,16 @@ export default function Footer() {
           </p>
         </div>
 
-        <nav
-          aria-label='Footer'
-          className='flex flex-wrap items-center gap-x-6 gap-y-2'
+        <a
+          href='#top'
+          className={`group inline-flex min-h-[44px] w-fit items-center gap-1.5 font-mono text-xs text-fg-muted transition-colors duration-200 hover:text-fg sm:min-h-0 ${focusRing}`}
         >
-          <a
-            href={SITE.github}
-            target='_blank'
-            rel='noopener noreferrer'
-            className={`link-underline inline-flex min-h-[44px] items-center font-mono text-xs text-fg-muted hover:text-fg sm:min-h-0 ${focusRing}`}
-          >
-            GitHub
-          </a>
-          <a
-            href={SITE.linkedin}
-            target='_blank'
-            rel='noopener noreferrer'
-            className={`link-underline inline-flex min-h-[44px] items-center font-mono text-xs text-fg-muted hover:text-fg sm:min-h-0 ${focusRing}`}
-          >
-            LinkedIn
-          </a>
-          <a
-            href='#top'
-            className={`group inline-flex min-h-[44px] items-center gap-1.5 font-mono text-xs text-fg-muted transition-colors duration-200 hover:text-fg sm:min-h-0 ${focusRing}`}
-          >
-            <span>Back to top</span>
-            <ArrowUpIcon
-              size={14}
-              className='transition-transform duration-200 group-hover:-translate-y-0.5'
-            />
-          </a>
-        </nav>
+          <span>Back to top</span>
+          <ArrowUpIcon
+            size={14}
+            className='transition-transform duration-200 group-hover:-translate-y-0.5'
+          />
+        </a>
       </div>
     </footer>
   )

@@ -9,7 +9,7 @@ export default function Hero() {
     <section
       id='top'
       aria-labelledby='hero-heading'
-      className='scroll-mt-20 pt-16 pb-14 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20'
+      className='scroll-mt-[65px] pt-14 pb-16 md:flex md:min-h-[calc(100svh-65px)] md:flex-col md:justify-center md:py-16 lg:py-20'
     >
       <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
         <div className='flex flex-col items-start'>
