@@ -1,70 +1,99 @@
-import type { Metadata } from 'next'
-import { Plus_Jakarta_Sans, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Geist, Geist_Mono } from 'next/font/google'
+import { SITE } from '@/data/portfolio'
 import './globals.css'
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const geistSans = Geist({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-sans',
+  variable: '--font-geist-sans',
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
+const geistMono = Geist_Mono({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-heading',
+  variable: '--font-geist-mono',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-mono',
-  display: 'swap',
-})
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#FFFFFF',
+}
 
 export const metadata: Metadata = {
-  title: 'Theju | Full Stack Developer',
-  description:
-    'Self-taught full stack developer from Sri Lanka. Building production-ready web apps with Next.js, React, Node.js, Express.js, and MongoDB.',
+  metadataBase: new URL(SITE.url),
+  title: `${SITE.shortName} | ${SITE.role}`,
+  description: SITE.description,
+  alternates: {
+    canonical: '/',
+  },
   icons: {
-    icon: '/favicon/favicon.ico',
+    icon: [
+      { url: '/favicon/favicon.ico' },
+      { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
     apple: '/favicon/apple-touch-icon.png',
   },
   keywords: [
-    'Full Stack Developer',
+    'Thesigan Yogarasa',
+    'Theju',
+    'Full-Stack Developer',
     'Next.js',
     'React',
+    'TypeScript',
     'Node.js',
     'Express.js',
     'MongoDB',
-    'Remote Developer',
+    'Python',
+    'Machine Learning',
     'Sri Lanka',
   ],
-  authors: [{ name: 'Theju', url: 'https://github.com/theju-bot' }],
+  authors: [{ name: SITE.name, url: SITE.github }],
+  creator: SITE.name,
   openGraph: {
-    title: 'Theju | Full Stack Developer',
-    description:
-      'Self-taught full stack developer from Sri Lanka. Building production-ready web apps with Next.js, React, Node.js, Express.js, and MongoDB.',
-    url: 'https://portfolio-tawny-delta-z8wf8ckdu4.vercel.app/',
-    siteName: 'Theju Portfolio',
+    title: `${SITE.shortName} | ${SITE.role}`,
+    description: SITE.description,
+    url: SITE.url,
+    siteName: 'Theju.dev',
     images: [
       {
         url: '/og/og.webp',
         width: 1200,
         height: 630,
-        alt: 'Theju | Full Stack Developer',
+        alt: `${SITE.name} | ${SITE.role}`,
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Theju | Full Stack Developer',
-    description:
-      'Self-taught full stack developer from Sri Lanka. Building production-ready web apps with Next.js, React, Node.js, Express.js, and MongoDB.',
+    title: `${SITE.shortName} | ${SITE.role}`,
+    description: SITE.description,
     images: ['/og/og.webp'],
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
+}
+
+const themeInitScript = `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0A0A0A');}}catch(e){}`
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.name,
+  alternateName: SITE.shortName,
+  url: SITE.url,
+  email: `mailto:${SITE.email}`,
+  jobTitle: SITE.role,
+  address: {
+    '@type': 'PostalAddress',
+    addressCountry: 'LK',
+  },
+  sameAs: [SITE.github, SITE.linkedin],
 }
 
 export default function RootLayout({
@@ -75,9 +104,25 @@ export default function RootLayout({
   return (
     <html
       lang='en'
-      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} h-full`}
     >
-      <body className='min-h-full flex flex-col'>{children}</body>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type='application/ld+json'
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
+      <body className='min-h-full flex flex-col bg-bg text-fg antialiased'>
+        <a
+          href='#main-content'
+          className='sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-fg focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-bg focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-bg'
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   )
 }

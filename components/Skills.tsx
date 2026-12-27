@@ -1,106 +1,50 @@
-'use client'
-
-import { useInView } from '@/hooks/useInView'
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiJavascript,
-  SiTailwindcss,
-  SiRedux,
-  SiZod,
-  SiNodedotjs,
-  SiExpress,
-  SiMongodb,
-  SiGit,
-  SiGithub,
-  SiVercel,
-  SiDigitalocean,
-  SiNginx,
-  SiArchlinux,
-  SiBrave,
-  SiPostman,
-} from 'react-icons/si'
-import { TbApi, TbChartBar } from 'react-icons/tb'
-import { RiDragDropLine } from 'react-icons/ri'
-import { VscVscode } from 'react-icons/vsc'
-
-const PROFESSIONAL_SKILLS = [
-  { name: 'React', icon: SiReact, color: '#61DAFB' },
-  { name: 'Next.js', icon: SiNextdotjs, color: '#ffffff' },
-  { name: 'JavaScript', icon: SiJavascript, color: '#F7DF1E' },
-  { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-  { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
-  { name: 'Redux Toolkit', icon: SiRedux, color: '#764ABC' },
-  { name: 'TanStack Query', icon: TbApi, color: '#FF4154' },
-  { name: 'shadcn/ui', icon: SiReact, color: '#ffffff' },
-  { name: 'Recharts', icon: TbChartBar, color: '#22C55E' },
-  { name: 'Zod', icon: SiZod, color: '#3E67B1' },
-  { name: 'React Hook Form', icon: TbApi, color: '#EC5990' },
-  { name: 'dnd-kit', icon: RiDragDropLine, color: '#ffffff' },
-  { name: 'Node.js', icon: SiNodedotjs, color: '#339933' },
-  { name: 'Express', icon: SiExpress, color: '#ffffff' },
-  { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
-  { name: 'REST APIs', icon: TbApi, color: '#ffffff' },
-  { name: 'JWT', icon: TbApi, color: '#ffffff' },
-  { name: 'Better Auth', icon: TbApi, color: '#ffffff' },
-  { name: 'Git', icon: SiGit, color: '#F05032' },
-  { name: 'GitHub', icon: SiGithub, color: '#ffffff' },
-]
-
-const TOOLS = [
-  { name: 'Vercel', icon: SiVercel, color: '#ffffff' },
-  { name: 'DigitalOcean', icon: SiDigitalocean, color: '#0080FF' },
-  { name: 'PM2', icon: SiNodedotjs, color: '#339933' },
-  { name: 'Nginx', icon: SiNginx, color: '#009639' },
-  { name: 'Arch Linux', icon: SiArchlinux, color: '#1793D1' },
-  { name: 'VS Code', icon: VscVscode, color: '#007ACC' },
-  { name: 'Brave', icon: SiBrave, color: '#FB542B' },
-  { name: 'Postman', icon: SiPostman, color: '#FF6C37' },
-]
+import { STACK_CATEGORIES } from '@/data/portfolio'
 
 export default function Skills() {
-  const { ref, inView } = useInView()
-
   return (
-    <section id='skills' className='min-h-screen lg:w-1/2 flex items-center mx-auto px-10 lg:px-24 py-24'>
-      <div
-        ref={ref}
-        className={`w-full transition-all duration-1000 ${
-          inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}
-      >
-        <h2 className='font-heading text-4xl md:text-5xl font-bold text-center mb-16 tracking-tight uppercase'>
-          Professional <span className='text-accent'>Skillset</span>
+    <section
+      id='stack'
+      aria-labelledby='stack-heading'
+      className='scroll-mt-20 border-t border-border py-20 sm:py-24 lg:py-28'
+    >
+      <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
+        <p className='font-mono text-xs uppercase tracking-[0.12em] text-fg-muted tabular-nums'>
+          03 / STACK
+        </p>
+        <h2
+          id='stack-heading'
+          className='mt-3 text-[clamp(1.75rem,3vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.025em] text-fg'
+        >
+          Technical stack.
         </h2>
 
-        <div className='flex flex-wrap justify-center gap-4 mb-20'>
-          {PROFESSIONAL_SKILLS.map(({ name, icon: Icon, color }) => (
+        <div className='mt-10 divide-y divide-border border-y border-border'>
+          {STACK_CATEGORIES.map((category) => (
             <div
-              key={name}
-              className='flex items-center gap-2 px-5 py-3 rounded-full border border-border bg-surface hover:border-accent transition-all duration-200 cursor-default'
+              key={category.label}
+              className='grid grid-cols-1 gap-4 py-6 sm:py-7 md:grid-cols-12 md:gap-8'
             >
-              <Icon size={18} color={color} />
-              <span className='font-sans text-sm font-medium text-text'>{name}</span>
+              <h3 className='text-sm font-medium text-fg md:col-span-4 md:pt-1.5'>
+                {category.label}
+              </h3>
+              <ul className='flex flex-wrap gap-2 md:col-span-8'>
+                {category.items.map((item) => (
+                  <li
+                    key={item}
+                    className='rounded-md border border-border bg-bg-secondary px-3 py-1.5 text-sm leading-none text-fg-on-secondary'
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
         </div>
 
-        <h2 className='font-heading text-4xl md:text-5xl font-bold text-center mb-16 lg:px-30 tracking-tight uppercase'>
-          Tools <span className='text-accent'>I Use</span>
-        </h2>
-
-        <div className='flex flex-wrap justify-center gap-4'>
-          {TOOLS.map(({ name, icon: Icon, color }) => (
-            <div
-              key={name}
-              className='flex items-center gap-2 px-5 py-3 rounded-full border border-border bg-surface hover:border-accent transition-all duration-200 cursor-default'
-            >
-              <Icon size={18} color={color} />
-              <span className='font-sans text-sm font-medium text-text'>{name}</span>
-            </div>
-          ))}
-        </div>
+        <p className='mt-6 font-mono text-xs text-fg-muted'>
+          Tools and technologies used across shipped projects and active
+          development.
+        </p>
       </div>
     </section>
   )

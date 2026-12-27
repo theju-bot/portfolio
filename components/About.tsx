@@ -1,47 +1,68 @@
-'use client'
-
-import { useInView } from '@/hooks/useInView'
+const ABOUT_META = [
+  { label: 'Location', value: 'Sri Lanka' },
+  { label: 'Focus', value: 'Full-Stack & AI' },
+  { label: 'Availability', value: 'Open to job opportunities' },
+] as const
 
 export default function About() {
-  const { ref, inView } = useInView()
-
   return (
-    <section id='about' className='min-h-screen flex items-center px-10 lg:px-24 py-24'>
-      <div
-        ref={ref}
-        className={`w-full transition-all duration-1000 ${
-          inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-        }`}
-      >
-        <h2 className='font-heading text-4xl md:text-5xl font-bold text-center mb-16 uppercase tracking-wider'>
-          Let Me <span className='text-accent'>Introduce</span> Myself
-        </h2>
+    <section
+      id='about'
+      aria-labelledby='about-heading'
+      className='scroll-mt-20 border-t border-border py-20 sm:py-24 lg:py-28'
+    >
+      <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
+        <div className='grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12'>
+          <div className='lg:col-span-4'>
+            <p className='font-mono text-xs uppercase tracking-[0.12em] text-fg-muted tabular-nums'>
+              02 / ABOUT
+            </p>
+            <h2
+              id='about-heading'
+              className='mt-3 text-[clamp(1.75rem,3vw,2.25rem)] font-medium leading-[1.15] tracking-[-0.025em] text-fg text-balance'
+            >
+              Practical engineering, built end to end.
+            </h2>
+          </div>
 
-        <div className='max-w-3xl mx-auto flex flex-col gap-6 font-sans text-md md:text-lg leading-relaxed text-text/90'>
-          <p>
-            I'm <span className='text-accent font-semibold'>Theju</span> — a
-            self-taught full stack developer from Sri Lanka.
-          </p>
-          <p>
-            I build and ship production-ready web apps using{' '}
-            <span className='text-accent font-semibold'>
-              React, Next.js, Node.js, Express.js, and MongoDB
-            </span>{' '}
-            — working across both frontend and backend stacks.
-          </p>
-          <p>
-            My key areas include building{' '}
-            <span className='text-accent font-semibold'>
-              full stack web applications, integrating AI features,
-            </span>{' '}
-            and designing systems that scale.
-          </p>
-          <p>
-            No bootcamp, no degree. Just consistent work, real projects, and a{' '}
-            <span className='text-accent font-semibold'>GitHub history</span> that
-            shows it. I'm looking for remote developer roles where I can
-            contribute from day one.
-          </p>
+          <div className='lg:col-span-8'>
+            <div className='max-w-[65ch] space-y-5 text-base leading-[1.7] text-fg-on-secondary'>
+              <p>
+                I&apos;m <strong className='font-medium text-fg'>Theju</strong>{' '}
+                (Thesigan Yogarasa), a full-stack developer based in Sri Lanka.
+                I enjoy turning real product problems into reliable, easy-to-use
+                web software, caring as much about clean architecture behind the
+                scenes as clarity on the screen.
+              </p>
+              <p>
+                Across my projects, I work end to end, building responsive
+                interfaces in React, Next.js, and TypeScript alongside backend
+                APIs, authentication, and data modeling with Node.js and
+                MongoDB. I also build real-time collaboration with Socket.io and
+                Yjs, plus practical AI integrations designed to save time inside
+                real workflows.
+              </p>
+              <p>
+                Most of what I know comes from shipping software, iterating on
+                details, and solving problems in public through code. I&apos;m
+                looking for job opportunities where I can contribute with
+                steady ownership and keep growing alongside thoughtful teams.
+              </p>
+            </div>
+
+            <dl className='mt-10 grid grid-cols-1 gap-6 border-t border-border pt-6 sm:grid-cols-3'>
+              {ABOUT_META.map((item) => (
+                <div key={item.label}>
+                  <dt className='font-mono text-[11px] uppercase tracking-[0.12em] text-fg-muted'>
+                    {item.label}
+                  </dt>
+                  <dd className='mt-1.5 text-sm font-medium text-fg'>
+                    {item.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

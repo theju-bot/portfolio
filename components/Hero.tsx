@@ -1,39 +1,66 @@
-import Image from 'next/image'
+import { HERO_META, SITE } from '@/data/portfolio'
+import { ArrowUpRightIcon, GitHubIcon } from '@/components/Icons'
+
+const FOCUS_RING =
+  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg'
 
 export default function Hero() {
   return (
     <section
-      id='hero'
-      className='min-h-[calc(100vh-80px)] md:min-h-screen max-sm:pt-20 flex items-center'
+      id='top'
+      aria-labelledby='hero-heading'
+      className='scroll-mt-20 pt-16 pb-14 sm:pt-24 sm:pb-16 lg:pt-28 lg:pb-20'
     >
-      <div className='flex flex-col md:flex-row items-center justify-between w-full gap-12 px-10'>
-        <div className='flex-1 px-6 md:px-12 lg:pl-50'>
-          <p className='animate-fade-up delay-1 font-mono text-sm font-medium mb-6 ml-2 text-accent tracking-wide'>
-            Open to opportunities
+      <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
+        <div className='flex flex-col items-start'>
+          <p className='font-mono text-[11px] tracking-[0.14em] uppercase text-fg-muted sm:text-xs'>
+            {SITE.eyebrow}
           </p>
 
-          <h1 className='font-heading text-5xl md:text-7xl lg:text-9xl font-bold animate-fade-up delay-2 text-text tracking-tight mb-8 uppercase'>
-            Thesigan
-            <br />
-            <span className='text-muted'>Full Stack</span>
-            <br />
-            Developer
+          <h1
+            id='hero-heading'
+            className='mt-5 max-w-[17ch] text-[clamp(2.6rem,6.4vw,5.25rem)] font-medium leading-[1.03] tracking-[-0.04em] text-balance text-fg sm:mt-6'
+          >
+            Building thoughtful digital experiences.
           </h1>
 
-          <p className='animate-fade-up delay-3 font-sans text-lg max-w-xl md:text-xl text-muted leading-relaxed'>
-            Self-taught. Remote-ready. Let's build.{' '}
+          <p className='mt-6 max-w-[58ch] text-base leading-[1.65] text-fg-muted sm:mt-7 sm:text-lg'>
+            I&apos;m {SITE.shortName}, a full-stack developer focused on
+            building modern web applications, scalable backend systems, and
+            AI-powered products.
           </p>
+
+          <div className='mt-9 flex flex-wrap items-center gap-3.5 sm:mt-10'>
+            <a
+              href='#work'
+              className={`inline-flex min-h-[44px] items-center justify-center rounded-md bg-fg px-5 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-90 ${FOCUS_RING}`}
+            >
+              Explore My Work
+            </a>
+
+            <a
+              href={SITE.github}
+              target='_blank'
+              rel='noopener noreferrer'
+              className={`inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-border px-4 text-sm font-medium text-fg transition-[background-color,border-color,color] duration-200 hover:border-fg/30 hover:bg-bg-secondary ${FOCUS_RING}`}
+            >
+              <GitHubIcon size={16} />
+              <span>GitHub</span>
+              <ArrowUpRightIcon size={14} className='text-fg-muted' />
+            </a>
+          </div>
         </div>
 
-        <div className='flex-1'>
-          <Image
-            src='/theju.webp'
-            alt='Theju'
-            width={320}
-            height={320}
-            className='rounded-full object-cover animate-fade-up delay-2 sm:w-80 sm:h-auto'
-          />
-        </div>
+        <dl className='mt-16 grid grid-cols-1 gap-6 border-t border-border pt-7 sm:mt-20 sm:grid-cols-3 sm:gap-8 sm:pt-8 lg:mt-24'>
+          {HERO_META.map((item) => (
+            <div key={item.label} className='flex flex-col gap-1.5'>
+              <dt className='font-mono text-[11px] tracking-[0.12em] uppercase text-fg-muted'>
+                {item.label}
+              </dt>
+              <dd className='text-sm text-fg'>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
