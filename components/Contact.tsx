@@ -44,7 +44,7 @@ export default function Contact() {
           <div className='mt-8'>
             <a
               href={`mailto:${SITE.email}`}
-              className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-6 py-3 text-sm font-medium text-accent-fg transition-opacity duration-200 hover:opacity-90 sm:w-auto ${focusRing}`}
+              className={`inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-md bg-fg px-6 py-3 text-sm font-medium text-bg transition-opacity duration-200 hover:opacity-90 sm:w-auto ${focusRing}`}
             >
               <span>{SITE.email}</span>
               <ArrowUpRightIcon size={16} />
