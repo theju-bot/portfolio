@@ -9,7 +9,7 @@ export default function Footer() {
   const wordmarkBase = SITE.wordmark.replace(/\.$/, '')
 
   return (
-    <footer className='border-t border-border'>
+    <footer className='border-t border-border bg-bg'>
       <div className='mx-auto flex w-full max-w-[1120px] flex-col gap-4 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10'>
         <div className='flex flex-wrap items-center gap-x-4 gap-y-1'>
           <span className='text-sm font-semibold tracking-[-0.02em] text-fg'>

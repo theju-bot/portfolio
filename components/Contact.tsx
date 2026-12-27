@@ -9,9 +9,13 @@ export default function Contact() {
     <section
       id='contact'
       aria-labelledby='contact-heading'
-      className='scroll-mt-16 border-t border-border py-20 sm:py-24 lg:py-28 md:flex md:min-h-[100svh] md:flex-col md:justify-center'
+      className='relative scroll-mt-16 overflow-hidden border-t border-border bg-bg py-20 sm:py-24 lg:py-28 md:flex md:min-h-[100svh] md:flex-col md:justify-center'
     >
-      <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
+      <div
+        aria-hidden='true'
+        className='bg-editorial-grid pointer-events-none absolute inset-0'
+      />
+      <div className='relative z-10 mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
         <div className='max-w-2xl'>
           <p className='font-mono text-xs uppercase tracking-[0.12em] text-fg-muted'>
             GET IN TOUCH

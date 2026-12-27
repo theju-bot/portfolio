@@ -5,12 +5,17 @@ import { ArrowUpRightIcon, GitHubIcon } from './Icons'
 const focusRing =
   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg'
 
-function BrowserBar({ url }: { url?: string }) {
+function BrowserBar({ url, label }: { url?: string; label?: string }) {
   return (
-    <div className='flex h-[30px] items-center border-b border-border bg-bg-secondary px-3.5'>
+    <div className='flex h-[32px] items-center justify-between gap-4 border-b border-border bg-bg-secondary px-3.5'>
       <span className='truncate font-mono text-[11px] tracking-[0.02em] text-fg-on-secondary'>
         {url ?? ''}
       </span>
+      {label && (
+        <span className='shrink-0 font-mono text-[10.5px] uppercase tracking-[0.1em] text-fg-on-secondary'>
+          {label}
+        </span>
+      )}
     </div>
   )
 }
@@ -21,19 +26,21 @@ function FeaturedProject({ project }: { project: Project }) {
     project.imageSurface === 'light' ? 'bg-white' : 'bg-[#111111]'
 
   const previewFrame = (
-    <div className='overflow-hidden rounded-xl border border-border bg-bg'>
-      <BrowserBar url={project.displayUrl} />
-      <div
-        className={`relative aspect-[16/9.2] w-full overflow-hidden ${surfaceClass}`}
-      >
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          loading='lazy'
-          sizes='(max-width: 1120px) 100vw, 1040px'
-          className='object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.015]'
-        />
+    <div className='rounded-2xl border border-border bg-bg-secondary p-2.5 transition-colors duration-200 hover:border-fg/20 sm:p-3.5'>
+      <div className='overflow-hidden rounded-xl border border-border bg-bg'>
+        <BrowserBar url={project.displayUrl} label='Featured Case' />
+        <div
+          className={`relative aspect-[16/9.2] w-full overflow-hidden ${surfaceClass}`}
+        >
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            loading='lazy'
+            sizes='(max-width: 1120px) 100vw, 1020px'
+            className='object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.015]'
+          />
+        </div>
       </div>
     </div>
   )
@@ -50,7 +57,7 @@ function FeaturedProject({ project }: { project: Project }) {
               ? `Open ${project.title} live demo`
               : `Open ${project.title} source code`
           }
-          className={`group block rounded-xl ${focusRing}`}
+          className={`group block rounded-2xl ${focusRing}`}
         >
           {previewFrame}
         </a>
@@ -73,7 +80,7 @@ function FeaturedProject({ project }: { project: Project }) {
             {project.description}
           </p>
 
-          <div className='mt-6 flex flex-wrap items-center gap-4'>
+          <div className='mt-6 flex flex-wrap items-center gap-3'>
             {project.demoUrl && (
               <a
                 href={project.demoUrl}
@@ -90,13 +97,13 @@ function FeaturedProject({ project }: { project: Project }) {
                 href={project.repoUrl}
                 target='_blank'
                 rel='noopener noreferrer'
-                className={`link-underline inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-fg-muted hover:text-fg ${focusRing}`}
+                className={`link-underline inline-flex min-h-[40px] items-center gap-1.5 rounded-md px-1 text-sm font-medium text-fg-muted hover:text-fg ${focusRing}`}
               >
                 <GitHubIcon size={15} />
                 <span>Source Code</span>
               </a>
             ) : (
-              <span className='font-mono text-xs text-fg-muted'>
+              <span className='inline-flex min-h-[40px] items-center rounded-md border border-border bg-bg-secondary px-3.5 font-mono text-xs text-fg-on-secondary'>
                 Source private
               </span>
             )}
@@ -146,40 +153,43 @@ function ProjectCard({ project }: { project: Project }) {
   const surfaceClass =
     project.imageSurface === 'light' ? 'bg-white' : 'bg-[#111111]'
 
-  const previewMedia = isContain ? (
-    <div
-      className={`aspect-[16/10] w-full overflow-hidden border-b border-border p-3 sm:p-4 ${surfaceClass}`}
-    >
-      <div className='relative h-full w-full'>
-        <Image
-          src={project.image}
-          alt={project.imageAlt}
-          fill
-          loading='lazy'
-          sizes='(max-width: 768px) 100vw, 520px'
-          className='object-contain object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]'
-        />
-      </div>
-    </div>
-  ) : (
-    <div
-      className={`relative aspect-[16/10] w-full overflow-hidden border-b border-border ${surfaceClass}`}
-    >
-      <Image
-        src={project.image}
-        alt={project.imageAlt}
-        fill
-        loading='lazy'
-        sizes='(max-width: 768px) 100vw, 520px'
-        className='object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]'
-      />
+  const previewFrame = (
+    <div className='overflow-hidden rounded-xl border border-border bg-bg'>
+      <BrowserBar url={project.displayUrl} />
+      {isContain ? (
+        <div
+          className={`aspect-[16/10] w-full overflow-hidden p-3 sm:p-4 ${surfaceClass}`}
+        >
+          <div className='relative h-full w-full'>
+            <Image
+              src={project.image}
+              alt={project.imageAlt}
+              fill
+              loading='lazy'
+              sizes='(max-width: 768px) 100vw, 500px'
+              className='object-contain object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]'
+            />
+          </div>
+        </div>
+      ) : (
+        <div
+          className={`relative aspect-[16/10] w-full overflow-hidden ${surfaceClass}`}
+        >
+          <Image
+            src={project.image}
+            alt={project.imageAlt}
+            fill
+            loading='lazy'
+            sizes='(max-width: 768px) 100vw, 500px'
+            className='object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.02]'
+          />
+        </div>
+      )}
     </div>
   )
 
   return (
-    <article className='flex h-full flex-col overflow-hidden rounded-xl border border-border bg-bg'>
-      <BrowserBar url={project.displayUrl} />
-
+    <article className='flex h-full flex-col rounded-2xl border border-border bg-bg p-2.5 transition-colors duration-200 hover:border-fg/20 sm:p-3'>
       {previewHref ? (
         <a
           href={previewHref}
@@ -190,15 +200,15 @@ function ProjectCard({ project }: { project: Project }) {
               ? `Open ${project.title} live demo`
               : `Open ${project.title} source code`
           }
-          className='group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent'
+          className={`group block rounded-xl ${focusRing}`}
         >
-          {previewMedia}
+          {previewFrame}
         </a>
       ) : (
-        <div className='group'>{previewMedia}</div>
+        <div className='group'>{previewFrame}</div>
       )}
 
-      <div className='flex flex-1 flex-col p-6 sm:p-7'>
+      <div className='flex flex-1 flex-col px-3.5 pt-5 pb-3.5 sm:px-4 sm:pt-6 sm:pb-4'>
         <h3 className='text-xl font-medium leading-[1.2] tracking-[-0.02em] text-fg'>
           {project.title}
         </h3>
@@ -269,28 +279,37 @@ function ProjectCard({ project }: { project: Project }) {
 export default function Projects() {
   const featured = PROJECTS.filter((project) => project.featured)
   const secondary = PROJECTS.filter((project) => !project.featured)
+  const projectCount = String(PROJECTS.length).padStart(2, '0')
 
   return (
     <section
       id='work'
       aria-labelledby='work-heading'
-      className='scroll-mt-16 border-t border-border py-20 sm:py-24 md:flex md:min-h-[100svh] md:flex-col md:justify-center lg:py-28'
+      className='scroll-mt-16 border-t border-border bg-bg py-20 sm:py-24 md:flex md:min-h-[100svh] md:flex-col md:justify-center lg:py-28'
     >
       <div className='mx-auto w-full max-w-[1120px] px-5 sm:px-8 lg:px-10'>
-        <header className='max-w-[60ch]'>
-          <p className='font-mono text-xs uppercase tracking-[0.14em] text-fg-muted tabular-nums'>
-            02 / Selected Work
-          </p>
-          <h2
-            id='work-heading'
-            className='mt-3 text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-fg text-balance'
-          >
-            Projects built to ship.
-          </h2>
-          <p className='mt-3.5 text-[15px] leading-[1.65] text-fg-muted sm:text-base'>
-            Full-stack platforms, collaborative tools, and focused engineering
-            builds across frontend interfaces, APIs, and data pipelines.
-          </p>
+        <header className='flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between'>
+          <div>
+            <p className='font-mono text-xs uppercase tracking-[0.14em] text-fg-muted tabular-nums'>
+              02 / Selected Work
+            </p>
+            <h2
+              id='work-heading'
+              className='mt-3 text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.1] tracking-[-0.03em] text-fg text-balance'
+            >
+              Projects built to ship.
+            </h2>
+          </div>
+
+          <div className='flex flex-col gap-2.5 lg:items-end lg:text-right'>
+            <p className='max-w-[44ch] text-[15px] leading-[1.65] text-fg-muted'>
+              Full-stack platforms, collaborative tools, and focused engineering
+              builds across frontend interfaces, APIs, and data pipelines.
+            </p>
+            <p className='font-mono text-xs uppercase tracking-[0.12em] text-fg-muted tabular-nums'>
+              {projectCount} Projects
+            </p>
+          </div>
         </header>
 
         {featured.map((project) => (
@@ -298,7 +317,7 @@ export default function Projects() {
         ))}
 
         {secondary.length > 0 && (
-          <div className='mt-14 grid grid-cols-1 gap-8 border-t border-border pt-14 md:grid-cols-2 lg:mt-16 lg:gap-10 lg:pt-16'>
+          <div className='mt-14 grid grid-cols-1 gap-6 border-t border-border pt-14 md:grid-cols-2 lg:mt-16 lg:gap-8 lg:pt-16'>
             {secondary.map((project) => (
               <ProjectCard key={project.id} project={project} />
             ))}

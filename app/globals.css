@@ -91,4 +91,29 @@ body {
   .link-underline:focus-visible {
     background-size: 100% 1px;
   }
+
+  .bg-editorial-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in srgb, var(--fg) 4.5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--fg) 4.5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 35%,
+      #000 35%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 80% 70% at 50% 35%,
+      #000 35%,
+      transparent 100%
+    );
+  }
 }
